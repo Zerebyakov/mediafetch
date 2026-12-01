@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MediaFetch Network Test</title>
+  </head>
+  <h2>Streaming Manifest Tests</h2>
+
+  <button id="test-hls">Test HLS Detection</button>
+  <button id="test-dash">Test DASH Detection</button>
+
+  <pre id="test-result"></pre>
+
+  <script>
+    const result = document.getElementById("test-result");
+
+    async function testManifest(path, label) {
+      try {
+        const response = await fetch(path, {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const content = await response.text();
+
+        result.textContent +=
+          `${label}: HTTP ${response.status}\n` +
+          `Manifest fetched successfully (${content.length} bytes)\n\n`;
+      } catch (error) {
+        result.textContent += `${label}: FAILED - ${error.message}\n\n`;
+      }
+    }
+
+    document
+      .getElementById("test-hls")
+      .addEventListener("click", () =>
+        testManifest("/test-stream.m3u8", "HLS"),
+      );
+
+    document
+      .getElementById("test-dash")
+      .addEventListener("click", () =>
+        testManifest("/test-stream.mpd", "DASH"),
+      );
+  </script>
+  <body>
+    <h1>MediaFetch Network Test</h1>
+
+    <h2>HTML5 Video</h2>
+
+    <video controls width="640">
+      <source
+        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        type="video/mp4"
+      />
+    </video>
+
+    <h2>HTML5 Audio</h2>
+
+    <audio controls>
+      <source
+        src="https://www.w3schools.com/html/horse.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+  </body>
+</html>

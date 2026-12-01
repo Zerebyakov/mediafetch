@@ -1,0 +1,13 @@
+{
+  "name": "mediafetch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal browser media detection and download manager",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "build": "pnpm --filter @mediafetch/extension build",
+    "dev": "pnpm --filter @mediafetch/extension dev",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  }
+}
